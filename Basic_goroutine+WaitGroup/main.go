@@ -9,8 +9,8 @@ import (
 func worker(id int, wg *sync.WaitGroup) {
 	// TODO: signal done at the end
 	// TODO: print "worker <id> done"
-	fmt.Printf("id: %d", id)
-	wg.Done()
+	defer wg.Done()
+	fmt.Printf("id: %d\n", id)
 }
 
 func main() {
@@ -18,7 +18,7 @@ func main() {
 	for i := 1; i <= 5; i++ {
 		// TODO: increment WaitGroup counter
 		// TODO: launch worker as goroutine
-		
+		wg.Add(1)
 		go worker(i, &wg)
 	}
 	// TODO: wait for all goroutines
