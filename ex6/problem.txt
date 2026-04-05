@@ -1,0 +1,17 @@
+Challenge: Concurrent file hasher
+You have a list of 10 "files" (simulate them as strings like 
+"file1", "file2", etc.). Write a program that hashes all 
+10 concurrently, but with a max of 3 goroutines running 
+at a time. Each "hash" operation takes a random duration 
+between 50–150ms (use time.Sleep). Collect all results — 
+a (filename, hash) pair where the hash is just the 
+fmt.Sprintf("%x", sha256.Sum256([]byte(filename))) — 
+and print them in the order they finish.
+
+
+Requirements:
+
+Max 3 concurrent workers enforced
+All 10 results collected before program exits
+Results printed as they come in, not batched at the end
+No global variables
